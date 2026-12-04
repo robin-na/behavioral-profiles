@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing Behavioral Profiles</title>
+  <meta name="description" content="Which descriptions of past behavior help language models simulate new experimental designs? Explore the framework, paper, and reusable research skill.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://robin-na.github.io/projects/behavioral-profiles/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=17">
+  <script src="app.js?v=17" defer></script>
+</head>
+<body>
+<a class="skip" href="#framework">Skip to the framework</a>
+<header class="hero wrap">
+  <h1>Designing Behavioral Profiles <span>for Language Model Simulation of<br class="desktop-break"> Out-of-Distribution Human Behavior</span></h1>
+  <p class="authors"><a href="https://robin-na.github.io/">Robin Na</a><sup>1</sup><span>·</span><a href="https://kehang-zhu.github.io/">Kehang Zhu</a><sup>2</sup><span>·</span><a href="https://locross93.github.io/">Logan Cross</a><sup>3</sup><span>·</span><a href="https://miba.dev/">Michiel A. Bakker</a><sup>1</sup></p>
+  <p class="affiliations"><span><sup>1</sup> Massachusetts Institute of Technology</span><span><sup>2</sup> Digital Economy Lab, Stanford University</span><span><sup>3</sup> Google DeepMind</span></p>
+  <nav class="links" aria-label="Project resources">
+    <a class="button primary" href="https://arxiv.org/abs/2611.00661">Read the paper</a>
+    <a class="button" href="https://github.com/robin-na/behavioral-profiles">Code &amp; results</a>
+    <a class="button" href="#reuse">Use the skill</a>
+  </nav>
+  <div class="recognition" aria-label="Paper recognition">
+    <a href="https://usersim-workshop.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0V3Z"/><path d="M7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-8 0v-3h8v3"/></svg><span>Spotlight Presentation, UserSim@NeurIPS 2026</span></a>
+    <a href="https://wiseconf2026.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v5a5 5 0 0 1-10 0V3Z"/><path d="M7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4M12 13v5m-4 3h8m-8 0v-3h8v3"/></svg><span>Best Student Paper Nominee, WISE 2026</span></a>
+  </div>
+  <p class="intro">Which descriptions of past behavior remain useful when the rules change?<br class="desktop-break"> We construct evidence-grounded profiles, choose their contents using earlier experiments, and evaluate them under new designs.</p>
+</header>
+<main class="wrap">
+<section id="framework" aria-labelledby="framework-title">
+  <div class="section-top"><h2 id="framework-title">From literature and records to behavioral simulation</h2></div>
+  <div class="explainer" data-step="0" data-playing="false">
+    <div class="steps" role="group" aria-label="Choose a framework stage">
+      <button class="step active" data-step="0" aria-pressed="true"><span class="step-dot"></span>Construct<small>Ground features in evidence</small></button>
+      <button class="step" data-step="1" aria-pressed="false"><span class="step-dot"></span>Select<small>Learn what improves simulation</small></button>
+      <button class="step" data-step="2" aria-pressed="false"><span class="step-dot"></span>Validate<small>Evaluate under new designs</small></button>
+    </div>
+    <div class="motion-stage">
+      <div id="process-animation" aria-label="Construct, select, and validate behavioral profiles"></div>
+    </div>
+    <div class="scene-caption"><p id="stage-description">Literature motivates the candidate features. A profile-generation LLM links feature values to direct evidence in earlier behavioral records.</p></div>
+    <div class="scrubber"><label for="timeline">Explore the process</label><input id="timeline" type="range" min="0" max="50000" value="0" step="100" aria-label="Animation timeline"></div><div class="controls"><div><button id="play" aria-label="Play explanation">▶ Play</button><button id="replay" aria-label="Replay explanation">↺ Replay</button><span id="step-count" aria-live="polite">1 / 3</span></div></div>
+  </div>
+  <noscript><p>Select: compare profile contents through simulations of earlier designs. Validate: keep the chosen contents unchanged and compare simulated and human outcome distributions under new designs. Animation controls require JavaScript.</p></noscript>
+</section>
+<section class="results" aria-labelledby="results-title">
+  <div class="section-top"><h2 id="results-title">Small profiles, better alignment under new designs</h2></div>
+  <p class="section-intro">Leading one-feature profiles improve on no profile across three game families. Larger profiles provide no clear additional benefit.</p>
+  <figure><img src="assets/validation.svg" width="1080" height="300" alt="Normalized distributional alignment in validation: public goods, leading one-feature profile 65.5 versus no profile −1.0 and complete profile 62.5; bargaining, 77.5 versus 40.5 and 53.1; generalized 11–20, 73.5 versus 12.2 and 70.8. Whiskers show 95% bootstrap intervals."><figcaption>Higher alignment means a closer match between simulated and human outcome distributions. <strong>0</strong> = the study’s uninformed reference; <strong>100</strong> = the human sampling benchmark.</figcaption></figure>
+</section>
+<section class="leading-features" aria-labelledby="features-title">
+  <h2 id="features-title">Interpretable accounts of what matters</h2>
+  <p class="features-intro">Leading features, illustrated through synthetic decisions.</p>
+  <div class="feature-studies concrete-studies">
+    <article>
+      <p class="study-name">Public-goods games</p>
+      <div class="behavior-example public-goods-example">
+        <div class="contribution-line"><span>Peer’s contribution</span><span><b>8</b><i>→</i><b>0</b></span></div>
+        <div class="contribution-line response"><span>My next contribution</span><span><b>8</b><i>→</i><b>2</b></span></div>
+        <blockquote>“They stopped giving, so I cut back.”</blockquote>
+      </div>
+      <h3>Withdrawal after<br>adverse peer behavior</h3>
+    </article>
+    <article>
+      <p class="study-name">Multi-party bargaining</p>
+      <div class="behavior-example bargaining-example">
+        <div class="exchange"><div><span class="trade-label">I give</span><div class="chips"><i class="red-chip"></i><i class="red-chip"></i><i class="blue-chip"></i></div><span>2 red + 1 blue</span></div><span class="exchange-sign" aria-hidden="true">⇄</span><div><span class="trade-label">I receive</span><div class="chips"><i class="green-chip"></i><i class="green-chip"></i></div><span>2 green</span></div></div>
+        <blockquote>“Let’s trade these together.”</blockquote>
+      </div>
+      <h3>Package breadth</h3>
+    </article>
+    <article>
+      <p class="study-name">Generalized 11–20 money-request games</p>
+      <div class="behavior-example request-example">
+        <p class="payoff-rule">Request 11–20. Earn 20 extra for requesting one less than the other player.</p>
+        <p class="belief">“If the other player requests 18…”</p>
+        <div class="payoff-option chosen-request"><span>Choose <b>17</b></span><span>17 + 20 = <b>37</b></span></div>
+        <div class="payoff-option"><span>Choose <b>20</b></span><span>20 + 0 = <b>20</b></span></div>
+      </div>
+      <h3>Payoff and<br>incentive sensitivity</h3>
+    </article>
+  </div>
+</section>
+<section class="reuse" id="reuse" aria-labelledby="reuse-title">
+  <div><h2 id="reuse-title">Start with your literature <br>and behavioral records.</h2><p>The reusable skill guides feature definition, evidence-grounded profile construction, forward feature selection, and validation. Run the synthetic examples locally, then adapt the workflow to your study.</p><a class="button primary" href="https://github.com/robin-na/behavioral-profiles/blob/main/USAGE.md">Open the usage guide</a> <a class="text-link" href="https://github.com/robin-na/behavioral-profiles/blob/main/skills/learn-behavioral-profiles/SKILL.md">Read the skill</a></div>
+  <div class="try-box"><span class="card-label">ASK YOUR CODING ASSISTANT</span><p id="prompt">Read skills/learn-behavioral-profiles/SKILL.md and run the synthetic examples. Then help me define a prediction question, candidate features from my literature, and a learning/validation split for my study.</p><button id="copy-prompt">Copy prompt</button><p class="small">Use inside a local clone of the repository. The examples make no model calls. Real studies need your records, comparison outcomes, and a chosen simulator.</p></div>
+</section>
+<details class="citation"><summary>Cite this work</summary><div class="citation-content"><pre id="bibtex">@misc{na2026designing,
+  title={Designing Behavioral Profiles for Language Model Simulation of Out-of-Distribution Human Behavior},
+  author={Na, Robin and Zhu, Kehang and Cross, Logan and Bakker, Michiel A.},
+  year={2026},
+  eprint={2611.00661},
+  archivePrefix={arXiv},
+  primaryClass={cs.AI},
+  doi={10.48550/arXiv.2611.00661}
+}</pre><button id="copy-citation">Copy BibTeX</button></div></details>
+</main>
+<footer class="wrap"><span class="footer-title">Na, R., Zhu, K., Cross, L., &amp; Bakker, M. A. (2026). <cite>Designing Behavioral Profiles for Language Model Simulation of Out-of-Distribution Human Behavior.</cite> <a href="https://arxiv.org/abs/2611.00661">arXiv:2611.00661</a>.</span><span><a href="https://github.com/robin-na/behavioral-profiles/blob/main/LICENSING.md">Reuse &amp; licensing</a></span></footer>
+</body>
+</html>
